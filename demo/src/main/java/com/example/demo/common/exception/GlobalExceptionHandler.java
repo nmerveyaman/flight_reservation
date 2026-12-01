@@ -1,4 +1,4 @@
-﻿package com.example.demo.common.exception;
+package com.example.demo.common.exception;
 import org.springframework.http.HttpRange;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
