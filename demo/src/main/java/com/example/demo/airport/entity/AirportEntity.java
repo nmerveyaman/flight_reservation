@@ -14,12 +14,16 @@ public class AirportEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name="airport_name", nullable = false)
+
+    @Column(name = "airport_name", nullable = false)
     private String airportName;
-    @Column(name="iata_code", nullable = false, unique=true, length=3)
+
+    @Column(name = "iata_code", nullable = false, unique = true, length = 3)
     private String iataCode;
-    @Column(name="city", nullable = false)
+
+    @Column(name = "city", nullable = false)
     private String city;
-    @Column(name="country", nullable = false)
+
+    @Column(name = "country", nullable = false)
     private String country;
 }

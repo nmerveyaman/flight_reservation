@@ -1,8 +1,8 @@
 package com.example.demo.user.entity;
-import jakarta.persistence.*;
-import lombok.*;
-import java.time.Instant;
 
+import jakarta.persistence.*;
+import java.time.Instant;
+import lombok.*;
 
 @Entity
 @Table(name = "refresh_tokens")
@@ -16,14 +16,14 @@ public class RefreshTokenEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "token",nullable = false, unique = true)
+    @Column(name = "token", nullable = false, unique = true)
     private String token;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
     private UserEntity user;
 
-    @Column(name= "created_at", nullable = false, updatable = false) //gerek var mı????
+    @Column(name = "created_at", nullable = false, updatable = false) // gerek var mı????
     @Builder.Default
     private Instant createdAt = Instant.now();
 
@@ -33,5 +33,4 @@ public class RefreshTokenEntity {
     @Column(name = "revoked", nullable = false)
     @Builder.Default
     private boolean revoked = false;
-
 }
